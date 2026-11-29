@@ -33,13 +33,18 @@ nav a{text-decoration:none;font-weight:500;font-size:15px}
 .hero p.lead{font-size:19px;max-width:480px;margin-bottom:26px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .showcase{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tile{background:var(--card);border-radius:20px;padding:14px 14px 12px;border:1px solid #e8dac5;transition:transform .2s}
+/* Hero tiles are links: clicking one jumps to the shop section */
+.tile{display:block;text-decoration:none;color:inherit;cursor:pointer;background:var(--card);border-radius:20px;padding:14px 14px 12px;border:1px solid #e8dac5;transition:transform .2s}
 .tile:hover{transform:translateY(-4px) rotate(-1deg)}
 .tile:nth-child(1){grid-column:span 2;background:var(--moss);color:#fff;border-color:var(--moss)}
 .tile svg{width:100%;height:auto;display:block}
 .tile b{display:block;font-size:14px;margin-top:4px}
 .tile small{opacity:.75}
+/* Photos: used inside tiles and shop cards */
+.tile img,.card .art img{width:100%;height:auto;display:block;border-radius:12px;aspect-ratio:4/3;object-fit:cover}
 section{padding:64px 0}
+.card .art a{display:block}
+#shop{scroll-margin-top:70px}
 h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:10px}
 .sub{max-width:560px;margin-bottom:34px;font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
@@ -98,24 +103,34 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <p class='lead'>Shop our veldskoene online, or let us outfit your team and clients with custom-branded pairs carrying your company logo.</p>
 <div class='cta'><a class='btn' href='#shop'>Shop veldskoene</a><a class='btn alt' href='#corporate'>Corporate orders</a></div>
 </div>
+
+<!-- HERO SHOES: each one is a link (href='#shop') so a click scrolls to the shop.
+     TO USE A PHOTO: replace the whole <svg>...</svg> line with
+     <img src='images/classic-tan.jpg' alt='Classic Tan veldskoen'> -->
 <div class='showcase'>
-<div class='tile'><svg viewBox='0 0 200 100' style='--upper:#c9a574;--sole:#f6efe4'><use href='#shoe'/></svg><b>The Classic Tan</b><small>Our bestseller</small></div>
-<div class='tile'><svg viewBox='0 0 200 100' style='--upper:#b5532b;--sole:#2a1f17'><use href='#shoe'/></svg><b>Rust Heritage</b></div>
-<div class='tile'><svg viewBox='0 0 200 100' style='--upper:#2a1f17;--sole:#c9a574'><use href='#shoe'/></svg><b>Midnight Black</b></div>
+<a class='tile' href='#shop'><svg viewBox='0 0 200 100' style='--upper:#c9a574;--sole:#f6efe4'><use href='#shoe'/></svg><b>The Classic Tan</b><small>Our bestseller &middot; Shop now &rarr;</small></a>
+<a class='tile' href='#shop'><svg viewBox='0 0 200 100' style='--upper:#b5532b;--sole:#2a1f17'><use href='#shoe'/></svg><b>Rust Heritage</b><small>Shop now &rarr;</small></a>
+<a class='tile' href='#shop'><svg viewBox='0 0 200 100' style='--upper:#2a1f17;--sole:#c9a574'><use href='#shoe'/></svg><b>Midnight Black</b><small>Shop now &rarr;</small></a>
 </div>
 </div></section>
 
-<!-- SHOP: change names, prices and descriptions here -->
+<!-- SHOP: change names, prices and descriptions here.
+     TO USE A PHOTO: replace the <svg>...</svg> inside <div class='art'> with
+     <img src='images/classic-tan.jpg' alt='Classic Tan veldskoen'>
+     CHECKOUT: each shoe links to product.html. Edit names, prices and colours in products.js. -->
 <section id='shop'><div class='wrap'>
 <h2>Shop the range</h2>
-<p class='sub'>Handcrafted, hard-wearing and ready to go. Tap enquire and we will confirm sizes and delivery.</p>
+<p class='sub'>Handcrafted, hard-wearing and ready to go. Pick your shoe, choose a size and colour, then check out securely.</p>
 <div class='grid'>
-<article class='card'><div class='art'><svg viewBox='0 0 200 100' style='--upper:#0ef725;--sole:#f6efe4'><use href='#shoe'/></svg></div><h3>Classic Tan</h3><p>Full-grain leather in the original veldskoen colour.</p><div class='row'><span class='price'>R899</span><a href='#contact'>Enquire &rarr;</a></div></article>
-<article class='card'><div class='art'><svg viewBox='0 0 200 100' style='--upper:#fcbd91;--sole:#c9a574'><use href='#shoe'/></svg></div><h3>Midnight Black</h3><p>Sharp, versatile and easy to dress up or down.</p><div class='row'><span class='price'>R949</span><a href='#contact'>Enquire &rarr;</a></div></article>
-<article class='card'><div class='art'><svg viewBox='0 0 200 100' style='--upper:#944221;--sole:#2a1f17'><use href='#shoe'/></svg></div><h3>Rust Heritage</h3><p>Warm terracotta with a dark contrast sole.</p><div class='row'><span class='price'>R949</span><a href='#contact'>Enquire &rarr;</a></div></article>
-<article class='card'><div class='art'><svg viewBox='0 0 200 100' style='--upper:#6b7a4a;--sole:#f6efe4'><use href='#shoe'/></svg></div><h3>Olive Field</h3><p>Earthy green made for long days outdoors.</p><div class='row'><span class='price'>R929</span><a href='#contact'>Enquire &rarr;</a></div></article>
-<article class='card'><div class='art'><svg viewBox='0 0 200 100' style='--upper:#e4d2b0;--sole:#b5532b'><use href='#shoe'/></svg></div><h3>Sand Lodge</h3><p>Light and breathable, a favourite for lodge teams.</p><div class='row'><span class='price'>R899</span><a href='#contact'>Enquire &rarr;</a></div></article>
-<article class='card'><div class='art'><svg viewBox='0 0 200 100' style='--upper:#4a5d6b;--sole:#f6efe4'><use href='#shoe'/></svg></div><h3>Slate Blue</h3><p>A cool, modern take on a South African classic.</p><div class='row'><span class='price'>R979</span><a href='#contact'>Enquire &rarr;</a></div></article>
+
+<article class='card'><div class='art'><a href='product.html?item=classic-tan'><svg viewBox='0 0 200 100' style='--upper:#0ef725;--sole:#f6efe4'><use href='#shoe'/></svg></a></div><h3>Classic Tan</h3><p>Full-grain leather in the original veldskoen colour.</p><div class='row'><span class='price'>R899</span><a href='product.html?item=classic-tan'>Choose size &rarr;</a></div>
+</article>
+
+<article class='card'><div class='art'><a href='product.html?item=midnight-black'><svg viewBox='0 0 200 100' style='--upper:#fcbd91;--sole:#c9a574'><use href='#shoe'/></svg></a></div><h3>Midnight Black</h3><p>Sharp, versatile and easy to dress up or down.</p><div class='row'><span class='price'>R949</span><a href='product.html?item=midnight-black'>Choose size &rarr;</a></div></article>
+<article class='card'><div class='art'><a href='product.html?item=rust-heritage'><svg viewBox='0 0 200 100' style='--upper:#944221;--sole:#2a1f17'><use href='#shoe'/></svg></a></div><h3>Rust Heritage</h3><p>Warm terracotta with a dark contrast sole.</p><div class='row'><span class='price'>R949</span><a href='product.html?item=rust-heritage'>Choose size &rarr;</a></div></article>
+<article class='card'><div class='art'><a href='product.html?item=olive-field'><svg viewBox='0 0 200 100' style='--upper:#6b7a4a;--sole:#f6efe4'><use href='#shoe'/></svg></a></div><h3>Olive Field</h3><p>Earthy green made for long days outdoors.</p><div class='row'><span class='price'>R929</span><a href='product.html?item=olive-field'>Choose size &rarr;</a></div></article>
+<article class='card'><div class='art'><a href='product.html?item=sand-lodge'><svg viewBox='0 0 200 100' style='--upper:#e4d2b0;--sole:#b5532b'><use href='#shoe'/></svg></a></div><h3>Sand Lodge</h3><p>Light and breathable, a favourite for lodge teams.</p><div class='row'><span class='price'>R899</span><a href='product.html?item=sand-lodge'>Choose size &rarr;</a></div></article>
+<article class='card'><div class='art'><a href='product.html?item=slate-blue'><svg viewBox='0 0 200 100' style='--upper:#4a5d6b;--sole:#f6efe4'><use href='#shoe'/></svg></a></div><h3>Slate Blue</h3><p>A cool, modern take on a South African classic.</p><div class='row'><span class='price'>R979</span><a href='product.html?item=slate-blue'>Choose size &rarr;</a></div></article>
 </div>
 </div></section>
 
@@ -149,13 +164,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div>
 </div></section>
 
-<!-- CONTACT: change the email and phone number here -->
+<!-- CONTACT: change the email and phone number here (and the email in the script at the bottom) -->
 <section id='contact' style='background:#efe3cf'><div class='wrap'><div class='contact'>
 <div class='info'>
 <h2>Let&rsquo;s talk shoes.</h2>
 <p class='sub'>Whether you want one pair or one hundred, tell us what you need and we will get back to you.</p>
-<p>Email: <a href='mailto:hello@duduzo.co.za'>b.dunbar1181@gmail.com</a></p>
-<p>Phone: <a href='tel:+27000000000'>+27 66 297 2288</a></p>
+<p>Email: <a href='mailto:b.dunbar1181@gmail.com'>b.dunbar1181@gmail.com</a></p>
+<p>Phone: <a href='tel:+27662972288'>+27 66 297 2288</a></p>
 </div>
 <form id='f'>
 <label>Your name<input name='n' required></label>
@@ -175,12 +190,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
-// The form opens the visitor's email app. Change the address below to match the contact email above.
+// The form opens the visitor's email app. The address below must match the contact email above.
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();
   var d=new FormData(e.target),nl=String.fromCharCode(10);
   var body='Name: '+d.get('n')+nl+'Company: '+(d.get('c')||'-')+nl+'Interest: '+d.get('t')+nl+nl+d.get('m');
-  location.href='mailto:hello@duduzo.co.za?subject='+encodeURIComponent('Duduzo enquiry from '+d.get('n'))+'&body='+encodeURIComponent(body);
+  location.href='mailto:b.dunbar1181@gmail.com?subject='+encodeURIComponent('Duduzo enquiry from '+d.get('n'))+'&body='+encodeURIComponent(body);
 });
 </script>
 </body>

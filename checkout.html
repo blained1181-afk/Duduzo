@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,800&display=swap' rel='stylesheet'><link rel='stylesheet' href='shop.css'><title>Duduzo | Checkout</title></head><body><header><div class='wrap'><nav><a class='logo' href='index.html'>Duduzo<span>.</span></a><a class='back' href='index.html#shop'>&larr; Back to shop</a></nav></div></header>
+<main class='wrap'>
+<div class='steps'><span class='on'>1 Choose shoe</span><span class='on'>2 Size &amp; colour</span><span class='on'>3 Checkout</span></div>
+<p id='missing' hidden>Your order details are missing. <a href='index.html#shop'>Back to the shop</a></p>
+<div class='co' id='co' hidden>
+<div class='panel'><h2>Your order</h2>
+<div class='line'><span>Shoe</span><b id='s1'></b></div><div class='line'><span>Colour</span><b id='s2'></b></div>
+<div class='line'><span>Size</span><b id='s3'></b></div><div class='line'><span>Quantity</span><b id='s4'></b></div>
+<div class='line total'><span>Total</span><span id='s5'></span></div>
+<p class='note'><a id='edit' href='#'>&larr; Change size or colour</a></p></div>
+<div class='panel'><h2>Your details</h2>
+<form id='f'>
+<label>First name<input name='first' required autocomplete='given-name'></label>
+<label>Last name<input name='last' required autocomplete='family-name'></label>
+<label>Email<input name='email' type='email' required autocomplete='email'></label>
+<label>Cell number (optional)<input name='cell' type='tel' autocomplete='tel'></label>
+<label>Delivery address<textarea name='address' required autocomplete='street-address'></textarea></label>
+<p class='err' id='err'></p>
+<button class='btn' id='pay' type='submit'>Pay securely with PayFast</button>
+</form></div></div></main>
+<script src='products.js'></script>
+<script>
+var has=Object.prototype.hasOwnProperty,q=new URLSearchParams(location.search),id=q.get('item'),colour=q.get('colour'),size=q.get('size'),qty=parseInt(q.get('qty'),10)||0;
+var p=has.call(PRODUCTS,id)?PRODUCTS[id]:null;
+function $(i){return document.getElementById(i)}
+if(!p||!has.call(p.colours,colour)||p.sizes.indexOf(size)<0||qty<1||qty>10){$('missing').hidden=false}else{
+$('co').hidden=false;$('s1').textContent=p.name;$('s2').textContent=colour;$('s3').textContent='UK '+size;$('s4').textContent=qty;
+$('s5').textContent='R'+(p.price*qty).toLocaleString('en-ZA');$('edit').href='product.html?item='+id;
+$('f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target),b=$('pay');b.disabled=true;$('err').textContent='';
+fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:id,colour:colour,size:size,qty:qty,first:d.get('first'),last:d.get('last'),email:d.get('email'),cell:d.get('cell'),address:d.get('address')})})
+.then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong');return j})})
+.then(function(j){var f=document.createElement('form');f.method='POST';f.action=j.action;j.fields.forEach(function(x){var i=document.createElement('input');i.type='hidden';i.name=x[0];i.value=x[1];f.appendChild(i)});document.body.appendChild(f);f.submit()})
+.catch(function(err){$('err').textContent=err.message;b.disabled=false})})}
+</script></body></html>

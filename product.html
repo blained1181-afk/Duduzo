@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,800&display=swap' rel='stylesheet'><link rel='stylesheet' href='shop.css'><title>Duduzo | Choose your veldskoen</title></head><body><svg width='0' height='0' style='position:absolute' aria-hidden='true'><defs><symbol id='shoe' viewBox='0 0 200 100'><path d='M8 76Q8 68 22 68L150 68Q186 66 193 75L193 84Q193 91 184 91L22 91Q8 91 8 84Z' fill='var(--sole)'/><path d='M22 68Q24 38 54 32L82 28Q100 26 114 38Q132 54 160 58Q186 60 191 71Z' fill='var(--upper)'/><path d='M54 32Q62 26 82 28Q72 40 54 32Z' fill='rgba(0,0,0,.35)'/><path d='M30 62Q70 52 118 46M120 50Q140 62 176 64' fill='none' stroke='rgba(255,255,255,.45)' stroke-width='1.6' stroke-dasharray='4 3'/></symbol></defs></svg><header><div class='wrap'><nav><a class='logo' href='index.html'>Duduzo<span>.</span></a><a class='back' href='index.html#shop'>&larr; Back to shop</a></nav></div></header>
+<main class='wrap'>
+<div class='steps'><span class='on'>1 Choose shoe</span><span class='on'>2 Size &amp; colour</span><span>3 Checkout</span></div>
+<p id='missing' hidden>We could not find that shoe. <a href='index.html#shop'>Back to the shop</a></p>
+<div class='pdp' id='pdp' hidden>
+<div class='stage' id='stage'></div>
+<div>
+<h1 id='name'></h1><p id='blurb'></p><p class='price' id='price'></p>
+<p class='lab'>Colour: <span id='cname'></span></p><div class='swatches' id='sw'></div>
+<p class='lab'>Size (UK)</p><div class='sizes' id='sz'></div>
+<p class='lab'>Quantity</p><div class='qty'><button id='minus' type='button'>&minus;</button><span id='q'>1</span><button id='plus' type='button'>+</button></div>
+<p class='err' id='err'></p>
+<button class='btn' id='go' type='button'>Continue to checkout</button>
+<p class='note'>Ordering 10 or more pairs, or want your logo on them? <a href='index.html#contact'>Request a quote</a>.</p>
+</div></div></main>
+<script src='products.js'></script>
+<script>
+var has=Object.prototype.hasOwnProperty,id=new URLSearchParams(location.search).get('item'),p=has.call(PRODUCTS,id)?PRODUCTS[id]:null;
+function $(i){return document.getElementById(i)}
+if(!p){$('missing').hidden=false}else{
+var names=Object.keys(p.colours),colour=names[0],size='',qty=1;
+$('pdp').hidden=false;document.title=p.name+' | Duduzo';
+$('name').textContent=p.name;$('blurb').textContent=p.blurb;$('price').textContent='R'+p.price;
+function stage(){var c=p.colours[colour];$('cname').textContent=colour;
+$('stage').innerHTML=c.image?'<img alt="'+p.name+' in '+colour+'" src="'+c.image+'">':'<svg viewBox="0 0 200 100" style="--upper:'+c.hex+';--sole:'+p.sole+'"><use href="#shoe"/></svg>';
+document.querySelectorAll('.sw').forEach(function(b){b.classList.toggle('on',b.title===colour)})}
+names.forEach(function(n){var b=document.createElement('button');b.className='sw';b.title=n;b.type='button';b.style.background=p.colours[n].hex;b.onclick=function(){colour=n;stage()};$('sw').appendChild(b)});
+p.sizes.forEach(function(s){var b=document.createElement('button');b.className='sz';b.type='button';b.textContent=s;b.onclick=function(){size=s;document.querySelectorAll('.sz').forEach(function(x){x.classList.toggle('on',x===b)})};$('sz').appendChild(b)});
+$('minus').onclick=function(){qty=Math.max(1,qty-1);$('q').textContent=qty};
+$('plus').onclick=function(){qty=Math.min(9,qty+1);$('q').textContent=qty};
+$('go').onclick=function(){if(!size){$('err').textContent='Please choose a size.';return}
+location.href='checkout.html?'+new URLSearchParams({item:id,colour:colour,size:size,qty:qty})};
+stage()}
+</script></body></html>
