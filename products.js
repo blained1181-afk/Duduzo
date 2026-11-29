@@ -13,7 +13,7 @@ var PRODUCTS = {
   'rust-heritage':  mk('Rust Heritage',  949, 'Warm terracotta with a dark contrast sole.',            '#2a1f17', ['Rust','Tan','Black']),
   'olive-field':    mk('Olive Field',    929, 'Earthy green made for long days outdoors.',             '#f6efe4', ['Olive','Tan','Black']),
   'sand-lodge':     mk('Sand Lodge',     899, 'Light and breathable, a favourite for lodge teams.',    '#b5532b', ['Sand','Tan','Olive']),
-  'slate-blue':     mk('Slate Blue',     979, 'A cool, modern take on a South African classic.',       '#f6efe4', ['Slate','Black','Sand'])
+  'slate-blue':     mk('Slate Blue',     979, 'A cool, modern take on a South African classic.',       '#201c16', ['Slate','Black','Sand'])
 };
 // PHOTOS: one line per colour, after you upload the image into the images folder. Example:
 // PRODUCTS['classic-tan'].colours.Tan.image = 'images/classic-tan-tan.jpg';
