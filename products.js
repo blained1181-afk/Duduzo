@@ -1,7 +1,7 @@
 // ONE place to edit your shoes. Used by the product page, checkout page AND the payment server,
 // so the price a customer pays always comes from here (it cannot be changed in the browser).
 var SIZES = ['3','4','5','6','7','8','9','10','11','12','13'];          // UK sizes
-var PAL = {Tan:'#c9a574',Black:'#2a1f17',Olive:'#6b7a4a',Rust:'#b5532b',Sand:'#e4d2b0',Slate:'#4a5d6b'};
+var PAL = {Tan:'#c9a574',Black:'#2a1f17',Olive:'#6b7a4a',Rust:'#b5532b',Sand:'#e4d2b0',Slate:'#ee08b8'};
 function mk(name, price, blurb, sole, colourNames) {
   var colours = {};
   colourNames.forEach(function (n) { colours[n] = { hex: PAL[n], image: '' }; });
